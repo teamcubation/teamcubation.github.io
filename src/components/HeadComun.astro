@@ -1,8 +1,9 @@
 ---
-// Lo que va en el <head> de todas las páginas: color del tema, noindex en staging, Google Tag
-// Manager, íconos y precarga de la fuente de marca. Lo usan Layout.astro y la página 404.
-// Indentado como dentro del <head>: el contenido de los <script> pasa tal cual al HTML.
+// Lo que va en el <head> de todas las páginas: color del tema, noindex en staging, consentimiento de
+// cookies, Google Tag Manager, íconos y precarga de la fuente de marca. Lo usan Layout.astro y la
+// página 404. Indentado como dentro del <head>: el contenido de los <script> pasa tal cual al HTML.
 import { SITE } from "../lib/seo";
+import { defaultsScript } from "../consent/config";
 
 interface Props {
   /** Evita indexación (útil en preview/staging). */
@@ -16,6 +17,11 @@ const esStaging = SITE.deployUrl !== SITE.url;
 
     <meta name="theme-color" content="#ffffff" />
     {(noindex || esStaging) && <meta name="robots" content="noindex, nofollow" />}
+
+    {/* Consentimiento de cookies: Consent Mode en "denied" (o la elección guardada) antes de GTM,
+        y el aviso (src/consent/config.ts). Sin consentimiento, GTM no dispara ninguna etiqueta. */}
+    <script is:inline set:html={defaultsScript()} />
+    <script is:inline src="/consent/consent.js" defer></script>
 
     <!-- Google Tag Manager -->
     <script is:inline>

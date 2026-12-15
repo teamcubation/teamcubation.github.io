@@ -2,6 +2,7 @@
 import { rutas, ruta, rutaPrograma } from "../i18n/routes";
 import { servicios, ORDEN } from "../data/servicios";
 import { ui, email } from "../i18n/ui";
+import { textosAviso } from "../content/cookies";
 import { defaultLocale, type Locale } from "../i18n/config";
 
 interface Props {
@@ -13,6 +14,9 @@ const t = ui[lang];
 const conoce = ["metodologia", "servicios", "teamboarding", "casos", "nosotros", "contacto"].map(
   (k) => rutas[k][lang]
 );
+// Textos legales (LSSI art. 10 y RGPD): en todas las páginas, con el botón que reabre el panel de
+// cookies (CookieConsent enlaza cualquier elemento con data-cc="show-preferencesModal").
+const legales = ["avisoLegal", "privacidad", "cookies"].map((k) => rutas[k][lang]);
 const programas = ORDEN.map((k) => ({
   label: servicios[k].nombre,
   href: rutaPrograma(servicios[k].slug, lang),
@@ -52,9 +56,12 @@ const programas = ORDEN.map((k) => ({
 
   <div class="pie__bottom">
     <p class="pie__copy">{t.footerCopy}</p>
-    <nav class="pie__legal" aria-label={t.legalTerminos}>
+    <nav class="pie__legal" aria-label={t.legalAria}>
+      {legales.map((i) => (
+        <a href={i.path}>{i.label}</a>
+      ))}
+      <button type="button" class="pie__cookies" data-cc="show-preferencesModal">{textosAviso[lang].configurar}</button>
       <a href="/terms/">{t.legalTerminos}</a>
-      <a href="/privacy-policy/">{t.legalPrivacidad}</a>
     </nav>
   </div>
 </footer>
@@ -76,6 +83,8 @@ const programas = ORDEN.map((k) => ({
   .pie__legal { display: flex; flex-wrap: wrap; gap: 8px 20px; }
   .pie__legal a { color: var(--color-gris-texto); font-family: var(--font-body); font-weight: var(--peso-cuerpo); font-size: var(--fs-secundario); text-decoration: none; }
   .pie__legal a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+  .pie__cookies { appearance: none; background: none; border: 0; padding: 0; cursor: pointer; color: var(--color-gris-texto); font-family: var(--font-body); font-weight: var(--peso-cuerpo); font-size: var(--fs-secundario); line-height: inherit; }
+  .pie__cookies:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 
   @media (max-width: 1100px) {
     .pie { padding: 48px 40px; }

@@ -1,0 +1,39 @@
+---
+// Página de un texto legal (Política de privacidad, Política de cookies, Aviso legal) en un idioma.
+// El texto está en src/content/legal.ts; cada página de src/pages solo elige cuál y en qué idioma.
+import Layout from "../../layouts/Layout.astro";
+import LegalBody from "./LegalBody.astro";
+import { avisoLegalContent, cookiesContent, privacidadContent, ACTUALIZADO } from "../../content/legal";
+import { breadcrumbSchema } from "../../lib/seo";
+import { ruta, rutas, traducciones } from "../../i18n/routes";
+import type { Locale } from "../../i18n/config";
+
+interface Props {
+  doc: "privacidad" | "cookies" | "avisoLegal";
+  lang: Locale;
+}
+const { doc, lang } = Astro.props;
+const d = { privacidad: privacidadContent, cookies: cookiesContent, avisoLegal: avisoLegalContent }[doc][lang];
+---
+
+<Layout
+  title={d.seoTitle}
+  description={d.seoDesc}
+  lang={lang}
+  translations={traducciones(doc)}
+  schema={[
+    breadcrumbSchema([
+      { name: rutas.home[lang].label, path: ruta("home", lang) },
+      { name: d.h1, path: ruta(doc, lang) },
+    ]),
+  ]}
+  webPage={{ dateModified: ACTUALIZADO }}
+>
+  <LegalBody>
+    <article class="legal">
+      <h1>{d.h1}</h1>
+      <p class="legal__fecha">{d.fecha}</p>
+      <Fragment set:html={d.html} />
+    </article>
+  </LegalBody>
+</Layout>

@@ -16,7 +16,8 @@ export const ui: Record<Locale, {
   footerDesc: string;
   footerCopy: string;
   legalTerminos: string;
-  legalPrivacidad: string;
+  /** Nombre del bloque de enlaces legales del pie (lectores de pantalla). */
+  legalAria: string;
   cierreTexto: string;
   langNombre: string;
   /** Nombre de cada idioma en el selector, dicho en este idioma. */
@@ -33,7 +34,7 @@ export const ui: Record<Locale, {
     footerDesc: "Teamcubation entrena equipos para adoptar IA y desarrollar software sobre los procesos y proyectos de su empresa. La capacidad queda en las personas.",
     footerCopy: "Teamcubation. La experiencia no se enseña: se entrena.",
     legalTerminos: "Términos y Condiciones",
-    legalPrivacidad: "Política de Privacidad",
+    legalAria: "Información legal",
     cierreTexto: "Conversemos sobre cómo potenciar su compañía con IA.",
     langNombre: "Español (Latinoamérica)",
     idiomas: { es: "ES (Latam)", "es-es": "ES (España)", en: "EN", pt: "PT" },
@@ -49,7 +50,7 @@ export const ui: Record<Locale, {
     footerDesc: "Teamcubation entrena a los equipos de las empresas para adoptar la IA y desarrollar software sobre sus propios procesos y proyectos. La capacidad queda en las personas.",
     footerCopy: "Teamcubation. La experiencia no se enseña: se entrena.",
     legalTerminos: "Términos y condiciones",
-    legalPrivacidad: "Política de privacidad",
+    legalAria: "Información legal",
     cierreTexto: "Hablemos de cómo impulsar tu empresa con la IA.",
     langNombre: "Español (España)",
     idiomas: { es: "ES (Latam)", "es-es": "ES (España)", en: "EN", pt: "PT" },
@@ -65,7 +66,7 @@ export const ui: Record<Locale, {
     footerDesc: "Teamcubation trains teams to adopt AI and build software on their company's processes and projects. The capability stays with the people.",
     footerCopy: "Teamcubation. Experience isn't taught: it's trained.",
     legalTerminos: "Terms and Conditions",
-    legalPrivacidad: "Privacy Policy",
+    legalAria: "Legal information",
     cierreTexto: "Let's talk about how to power your company with AI.",
     langNombre: "English",
     idiomas: { es: "ES (Latam)", "es-es": "ES (Spain)", en: "EN", pt: "PT" },
@@ -81,7 +82,7 @@ export const ui: Record<Locale, {
     footerDesc: "A Teamcubation treina equipes para adotar IA e desenvolver software sobre os processos e projetos da sua empresa. A capacidade fica nas pessoas.",
     footerCopy: "Teamcubation. A experiência não se ensina: se treina.",
     legalTerminos: "Termos e Condições",
-    legalPrivacidad: "Política de Privacidade",
+    legalAria: "Informações legais",
     cierreTexto: "Vamos conversar sobre como potencializar sua empresa com IA.",
     langNombre: "Português",
     idiomas: { es: "ES (Latam)", "es-es": "ES (Espanha)", en: "EN", pt: "PT" },

@@ -51,6 +51,25 @@ export const rutas: Record<string, Record<Locale, RutaLoc>> = {
     en: { path: "/en/contact/", label: "Contact" },
     pt: { path: "/pt/contato/", label: "Contato" },
   },
+  // Textos legales: se enlazan desde el pie de todas las páginas (y la de cookies, desde el aviso).
+  privacidad: {
+    es: { path: "/privacidad/", label: "Política de Privacidad" },
+    "es-es": { path: "/es-es/privacidad/", label: "Política de privacidad" },
+    en: { path: "/en/privacy/", label: "Privacy Policy" },
+    pt: { path: "/pt/privacidade/", label: "Política de Privacidade" },
+  },
+  cookies: {
+    es: { path: "/cookies/", label: "Política de Cookies" },
+    "es-es": { path: "/es-es/cookies/", label: "Política de cookies" },
+    en: { path: "/en/cookies/", label: "Cookie Policy" },
+    pt: { path: "/pt/cookies/", label: "Política de Cookies" },
+  },
+  avisoLegal: {
+    es: { path: "/aviso-legal/", label: "Aviso Legal" },
+    "es-es": { path: "/es-es/aviso-legal/", label: "Aviso legal" },
+    en: { path: "/en/legal-notice/", label: "Legal Notice" },
+    pt: { path: "/pt/aviso-legal/", label: "Aviso Legal" },
+  },
   // Fuera de la navegación principal y del pie: se enlaza desde Nosotros y Servicios.
   prensa: {
     es: { path: "/prensa/", label: "Prensa" },

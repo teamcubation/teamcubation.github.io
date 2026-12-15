@@ -227,7 +227,9 @@ Page: https://teamcubation.com/en/contact/ · Email: hola@teamcubation.com
 
 - [Blog](https://teamcubation.com/blog/en/): Teamcubation's blog.
 - [Terms and Conditions](https://teamcubation.com/terms/): General terms and conditions of the Teamboarding product, offered by TQ DESARROLLADORES S.A.S.
-- [Privacy Policy](https://teamcubation.com/privacy-policy/): Privacy and cookie policy of the website and services.
+- [Privacy Policy](https://teamcubation.com/en/privacy/): How Teamcubation handles the personal data of visitors, contacts and newsletter subscribers, and how to exercise data protection rights.
+- [Cookie Policy](https://teamcubation.com/en/cookies/): The cookies the site uses, by category, and how to change the choice.
+- [Legal Notice](https://teamcubation.com/en/legal-notice/): Owner of the website (Teamcubation España SL) and terms of use.
 - [Sitemap](https://teamcubation.com/sitemap-index.xml): Every page in Spanish, English and Portuguese.
 
 ## Español
@@ -449,7 +451,9 @@ Página: https://teamcubation.com/contacto/ · Email: hola@teamcubation.com
 
 - [Blog](https://teamcubation.com/blog/): El blog de Teamcubation.
 - [Términos y Condiciones](https://teamcubation.com/terms/): Condiciones generales del producto Teamboarding, ofrecido por TQ DESARROLLADORES S.A.S. (en inglés).
-- [Política de Privacidad](https://teamcubation.com/privacy-policy/): Política de privacidad y cookies del sitio web y los servicios (en inglés).
+- [Política de Privacidad](https://teamcubation.com/privacidad/): Cómo trata Teamcubation los datos personales de visitantes, contactos y suscriptores del newsletter, y cómo ejercer los derechos de protección de datos.
+- [Política de Cookies](https://teamcubation.com/cookies/): Las cookies que usa el sitio, por categoría, y cómo cambiar la elección.
+- [Aviso Legal](https://teamcubation.com/aviso-legal/): Titular del sitio (Teamcubation España SL) y condiciones de uso.
 - [Mapa del sitio](https://teamcubation.com/sitemap-index.xml): Todas las páginas en español, inglés y portugués.
 
 ## Português
@@ -671,5 +675,7 @@ Página: https://teamcubation.com/pt/contato/ · E-mail: hola@teamcubation.com
 
 - [Blog](https://teamcubation.com/blog/en/): O blog da Teamcubation (em inglês).
 - [Termos e Condições](https://teamcubation.com/terms/): Condições gerais do produto Teamboarding, oferecido pela TQ DESARROLLADORES S.A.S. (em inglês).
-- [Política de Privacidade](https://teamcubation.com/privacy-policy/): Política de privacidade e cookies do site e dos serviços (em inglês).
+- [Política de Privacidade](https://teamcubation.com/pt/privacidade/): Como a Teamcubation trata os dados pessoais de visitantes, contatos e assinantes da newsletter, e como exercer os direitos de proteção de dados.
+- [Política de Cookies](https://teamcubation.com/pt/cookies/): Os cookies que o site usa, por categoria, e como mudar a escolha.
+- [Aviso Legal](https://teamcubation.com/pt/aviso-legal/): Titular do site (Teamcubation España SL) e condições de uso.
 - [Mapa do site](https://teamcubation.com/sitemap-index.xml): Todas as páginas em espanhol, inglês e português.

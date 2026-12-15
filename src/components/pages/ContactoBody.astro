@@ -1,7 +1,7 @@
 ---
 import Cta from "../Cta.astro";
 import { contactoContent } from "../../content/contacto";
-import { ruta } from "../../i18n/routes";
+import { ruta, rutas } from "../../i18n/routes";
 import { defaultLocale, type Locale } from "../../i18n/config";
 
 interface Props { lang?: Locale }
@@ -9,6 +9,11 @@ const { lang = defaultLocale } = Astro.props;
 const c = contactoContent[lang];
 
 const homeHref = ruta("home", lang);
+// Primera capa de información de protección de datos, con el enlace a la política completa.
+const avisoDatos = c.form.privacidad.replace(
+  "{politica}",
+  `<a href="${rutas.privacidad[lang].path}">${rutas.privacidad[lang].label}</a>`
+);
 const serviciosHref = ruta("servicios", lang);
 
 // Mismo endpoint que el sitio anterior (API de contacto de Teamcubation).
@@ -111,6 +116,8 @@ const AGENDA = "https://calendar.google.com/calendar/appointments/schedules/AcZs
           <div>
             <button type="submit" class="btn-enviar">{c.form.boton}</button>
           </div>
+
+          <p class="form__datos" set:html={avisoDatos} />
         </form>
       </div>
     </div>
@@ -221,6 +228,10 @@ const AGENDA = "https://calendar.google.com/calendar/appointments/schedules/AcZs
     transition: background-color 160ms ease-out;
   }
   .btn-enviar:hover { background: var(--color-lima-hover); }
+
+  .form__datos { margin: 4px 0 0; max-width: 80ch; font-family: var(--font-body); font-weight: var(--peso-cuerpo); font-size: var(--fs-caption); line-height: 1.5; color: var(--color-tinta); }
+  .form__datos :global(strong) { font-weight: var(--peso-cuerpo-semibold); }
+  .form__datos :global(a) { color: var(--color-tinta); text-decoration: underline; text-decoration-thickness: 1px; }
 
   .form-exito { background: var(--color-lima); border-radius: var(--radius-tarjeta); padding: 40px; }
   .form-exito__p { font-family: var(--font-body); font-weight: var(--peso-cuerpo); font-size: var(--fs-cuerpo); line-height: 1.5; max-width: 60ch; margin: 12px 0 0; }

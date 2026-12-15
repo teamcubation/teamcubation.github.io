@@ -45,6 +45,8 @@ export default defineConfig({
     '/pt/booster-ai': '/pt/servicos/booster-ai/',
     '/contato': '/pt/contato/',
     '/pt/contact': '/pt/contato/', // sitio de 2022
+    // Política de privacidad anterior (en inglés, privacidad y cookies juntas), reemplazada el 2026-12-15.
+    '/privacy-policy': '/privacidad/',
   },
   // sitemap-lastmod y check-sitemap van después de sitemap(): completan y revisan lo que deja en
   // docs/. sitemap-lastmod va después de check-jsonld, porque lee el JSON-LD de cada página.

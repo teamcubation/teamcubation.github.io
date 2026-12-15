@@ -35,6 +35,9 @@ export interface ContactoContent {
     errorEnvio: string;
     boton: string;
     enviando: string;
+    /** Información básica de protección de datos (primera capa, RGPD art. 13). `{politica}` es el
+     *  enlace a la Política de privacidad del idioma. */
+    privacidad: string;
   };
   exito: { h2: string; p: string };
   ayudaH2: string;
@@ -81,6 +84,8 @@ export const contactoContent: Record<Locale, ContactoContent> = {
       errorEnvio: "Ocurrió un error al enviar el formulario. Por favor, intente nuevamente.",
       boton: "Enviar mensaje",
       enviando: "Enviando...",
+      privacidad:
+        "<strong>Protección de datos.</strong> Responsable: Teamcubation España SL si usted está en Europa; TQ Desarrolladores S.A.S. en el resto del mundo. Finalidad: responder su consulta y hacer su seguimiento; también usamos la IP y el navegador para filtrar el spam. Base legal: su solicitud y nuestro interés legítimo. Destinatarios: los proveedores que alojan el formulario y el correo; parte del equipo trabaja desde Argentina. Derechos: acceso, rectificación, supresión, oposición y los demás que explica la {politica}, escribiendo a info@teamcubation.com.",
     },
     exito: {
       h2: "Recibimos su mensaje.",
@@ -137,6 +142,8 @@ export const contactoContent: Record<Locale, ContactoContent> = {
       errorEnvio: "Se ha producido un error al enviar el formulario. Por favor, inténtalo de nuevo.",
       boton: "Enviar mensaje",
       enviando: "Enviando...",
+      privacidad:
+        "<strong>Protección de datos.</strong> Responsable: Teamcubation España SL si estás en Europa; TQ Desarrolladores S.A.S. en el resto del mundo. Finalidad: responder a tu consulta y hacer su seguimiento; también usamos la IP y el navegador para filtrar el spam. Base legal: tu solicitud y nuestro interés legítimo. Destinatarios: los proveedores que alojan el formulario y el correo; parte del equipo trabaja desde Argentina. Derechos: acceso, rectificación, supresión, oposición y los demás que explica la {politica}, escribiendo a info@teamcubation.com.",
     },
     exito: {
       h2: "Hemos recibido tu mensaje.",
@@ -191,6 +198,8 @@ export const contactoContent: Record<Locale, ContactoContent> = {
       errorEnvio: "An error occurred while sending the form. Please try again.",
       boton: "Send message",
       enviando: "Sending...",
+      privacidad:
+        "<strong>Data protection.</strong> Controller: Teamcubation España SL if you are in Europe; TQ Desarrolladores S.A.S. elsewhere. Purpose: to answer your inquiry and follow up on it; we also use your IP address and browser to detect spam. Legal basis: your request and our legitimate interest. Recipients: the providers that host the form and email; part of the team works from Argentina. Rights: access, rectification, erasure, objection and the others explained in the {politica}, by writing to info@teamcubation.com.",
     },
     exito: {
       h2: "We received your message.",
@@ -245,6 +254,8 @@ export const contactoContent: Record<Locale, ContactoContent> = {
       errorEnvio: "Ocorreu um erro ao enviar o formulário. Tente novamente.",
       boton: "Enviar mensagem",
       enviando: "Enviando...",
+      privacidad:
+        "<strong>Proteção de dados.</strong> Controladora: Teamcubation España SL se você está na Europa; TQ Desarrolladores S.A.S. no resto do mundo. Finalidade: responder ao seu contato e acompanhá-lo; também usamos o IP e o navegador para filtrar spam. Base legal: sua solicitação e nosso legítimo interesse. Destinatários: os fornecedores que hospedam o formulário e o e-mail; parte da equipe trabalha da Argentina. Direitos: acesso, correção, eliminação, oposição e os demais explicados na {politica}, escrevendo para info@teamcubation.com.",
     },
     exito: {
       h2: "Recebemos sua mensagem.",

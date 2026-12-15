@@ -41,7 +41,7 @@ const PROHIBIDAS = [
 ].map(([re, sugerencia]) => [new RegExp(`(?<!\\p{L})(?:${re.source})(?!\\p{L})`, "giu"), sugerencia]);
 
 // Prefijos de enlaces internos que pueden salir de /es-es/: se comparten entre idiomas.
-const ENLACES_COMPARTIDOS = ["/es-es/", "/blog/", "/privacy-policy/", "/terms/", "/_astro/", "/brand/", "/og/", "/media/"];
+const ENLACES_COMPARTIDOS = ["/es-es/", "/blog/", "/terms/", "/_astro/", "/brand/", "/og/", "/media/"];
 
 const decodificar = (s) =>
   s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&");

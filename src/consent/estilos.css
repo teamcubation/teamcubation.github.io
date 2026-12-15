@@ -1,0 +1,108 @@
+/* Aviso de cookies con el sistema de diseño de Teamcubation. Va dentro de /consent/consent.js,
+   después del CSS de CookieConsent, y también lo usa el blog: los colores van en hex (las variables
+   del sitio no existen en WordPress). "Aceptar todas" y "Rechazar todas" son idénticos, como pide la
+   AEPD; "Configurar" es secundario. Texto tinta sobre lima (coral sobre lima no da contraste a 15 px). */
+#cc-main {
+  --cc-font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --cc-bg: #fff;
+  --cc-primary-color: #171414;
+  --cc-secondary-color: #171414;
+  --cc-link-color: #171414;
+  --cc-btn-primary-bg: #c5e86d;
+  --cc-btn-primary-color: #171414;
+  --cc-btn-primary-border-color: #c5e86d;
+  --cc-btn-primary-hover-bg: #b3dd5c;
+  --cc-btn-primary-hover-color: #171414;
+  --cc-btn-primary-hover-border-color: #b3dd5c;
+  --cc-btn-secondary-bg: #fff;
+  --cc-btn-secondary-color: #171414;
+  --cc-btn-secondary-border-color: #171414;
+  --cc-btn-secondary-hover-bg: #ececec;
+  --cc-btn-secondary-hover-color: #171414;
+  --cc-btn-secondary-hover-border-color: #171414;
+  /* CookieConsent usa este radio también para los bloques del panel: los botones van en cápsula aparte. */
+  --cc-btn-border-radius: 10px;
+  --cc-modal-border-radius: 14px;
+  --cc-separator-border-color: #e9e7e5;
+  --cc-toggle-on-bg: #171414;
+  --cc-toggle-off-bg: #8a8686;
+  --cc-toggle-on-knob-bg: #fff;
+  --cc-toggle-off-knob-bg: #fff;
+  --cc-toggle-enabled-icon-color: #171414;
+  --cc-toggle-disabled-icon-color: #8a8686;
+  --cc-toggle-readonly-bg: #c9c6c3;
+  --cc-toggle-readonly-knob-bg: #fff;
+  --cc-toggle-readonly-knob-icon-color: #8a8686;
+  --cc-section-category-border: #e9e7e5;
+  --cc-cookie-category-block-bg: #f7f7f7;
+  --cc-cookie-category-block-border: #f7f7f7;
+  --cc-cookie-category-block-hover-bg: #ececec;
+  --cc-cookie-category-block-hover-border: #ececec;
+  --cc-cookie-category-expanded-block-bg: transparent;
+  --cc-cookie-category-expanded-block-hover-bg: #ececec;
+  --cc-overlay-bg: rgba(23, 20, 20, 0.55);
+  --cc-footer-bg: #f7f7f7;
+  --cc-footer-color: #171414;
+  --cc-footer-border-color: #e9e7e5;
+  --cc-webkit-scrollbar-bg: #e9e7e5;
+  --cc-webkit-scrollbar-hover-bg: #8a8686;
+  font-weight: 300;
+}
+
+#cc-main .cm,
+#cc-main .pm {
+  border: 1px solid #e9e7e5;
+  box-shadow: 0 12px 40px rgba(23, 20, 20, 0.16);
+}
+
+#cc-main .cm__title,
+#cc-main .pm__title {
+  font-family: "Funnel Display", system-ui, sans-serif;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+#cc-main .cm__title { font-size: 22px; }
+#cc-main .pm__title { font-size: 24px; }
+#cc-main .pm__section-title { font-weight: 600; }
+
+#cc-main .cm__desc,
+#cc-main .pm__section-desc,
+#cc-main .pm__table-td {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.5;
+}
+#cc-main .cm__desc { max-height: none; }
+
+#cc-main .cm__btn,
+#cc-main .pm__btn,
+#cc-main .pm__close-btn { border-radius: 999px; }
+
+#cc-main .cm__btn,
+#cc-main .pm__btn {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0.8em 1.4em;
+}
+
+/* Enlaces subrayados como en el sitio (CookieConsent los anima con un fondo). */
+#cc-main a,
+#cc-main .cc__link {
+  background-image: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+#cc-main a:hover,
+#cc-main .cc__link:hover { text-decoration-thickness: 2px; }
+
+#cc-main .pm__table-th { font-weight: 600; font-size: 13px; }
+#cc-main .pm__table-td:first-child { font-weight: 500; overflow-wrap: anywhere; }
+
+#cc-main :focus-visible {
+  outline: 2px solid #171414;
+  outline-offset: 2px;
+}

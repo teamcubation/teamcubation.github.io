@@ -1,10 +1,9 @@
 ---
-// Wrapper de páginas legales (Términos, Privacidad). Contenido en inglés
-// (mismos textos del sitio anterior), maquetado con el diseño nuevo.
-// El <article class="legal" lang="en"> lo provee cada página vía slot.
+// Wrapper de páginas legales: Términos (en inglés, textos del sitio anterior) y los textos de
+// PaginaLegal.astro (Privacidad, Cookies, Aviso legal). El <article class="legal"> llega por slot.
 ---
 
-<main class="legal-wrap">
+<main class="legal-wrap" id="contenido">
   <div class="legal-inner">
     <slot />
   </div>
@@ -60,6 +59,35 @@
     text-decoration-thickness: 1px;
     overflow-wrap: anywhere;
   }
+  .legal-wrap :global(.legal__fecha) { color: var(--color-gris-texto); font-size: var(--fs-secundario); margin: 0 0 32px; }
+  .legal-wrap :global(.legal code) { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86em; }
+
+  /* Tablas de cookies: se desplazan de costado en pantallas angostas. */
+  .legal-wrap :global(.legal-tabla) { overflow-x: auto; margin: 0 0 20px; border: 1px solid var(--color-linea); border-radius: var(--radius-control); }
+  .legal-wrap :global(.legal-tabla:focus-visible) { outline: 2px solid var(--color-tinta); outline-offset: 2px; }
+  .legal-wrap :global(.legal table) { width: 100%; min-width: 640px; border-spacing: 0; font-size: var(--fs-secundario); line-height: 1.45; }
+  .legal-wrap :global(.legal th),
+  .legal-wrap :global(.legal td) { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--color-linea); }
+  .legal-wrap :global(.legal th) { background: var(--color-gris-claro); font-weight: var(--peso-cuerpo-semibold); }
+  .legal-wrap :global(.legal tbody tr:last-child td) { border-bottom: 0; }
+
+  /* Botón que reabre el panel de cookies: misma cápsula lima que los CTA, en tinta. */
+  .legal-wrap :global(.legal-boton) {
+    background: var(--color-lima);
+    color: var(--color-tinta);
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: 19px;
+    line-height: 1.2;
+    border: 0;
+    border-radius: var(--radius-capsula);
+    padding: 0.45em 1.4em;
+    cursor: pointer;
+    transition: background-color 160ms ease-out;
+  }
+  .legal-wrap :global(.legal-boton:hover) { background: var(--color-lima-hover); }
+  .legal-wrap :global(.legal-boton:focus-visible) { outline: 2px solid var(--color-tinta); outline-offset: 2px; }
+
   .legal-wrap :global(.legal hr) {
     border: 0;
     border-top: 1px solid var(--color-linea);

@@ -3,6 +3,8 @@
    tome palabras de ahí como clases (p. ej. "contents: read" generaría .contents en cada página). */
 @source not "../../editor-clientes";
 @source not "../../.github";
+/* El aviso de cookies trae su propio CSS (src/consent/estilos.css va dentro de /consent/consent.js). */
+@source not "../consent";
 
 /* =============================================================================
    Teamcubation — CSS global
