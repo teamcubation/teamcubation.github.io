@@ -77,38 +77,60 @@
     });
   }
 
-  // Textos del idioma de la página.
-  var t = C.idiomas[lang];
+  var CATS = ["analytics", "marketing"];
 
-  CookieConsent.run({
-    revision: C.revision,
-    cookie: { name: C.cookie, expiresAfterDays: C.dias, sameSite: "Lax", path: "/" },
-    guiOptions: {
-      consentModal: { layout: "box wide", position: "bottom left", equalWeightButtons: true, flipButtons: false },
-      preferencesModal: { layout: "box", equalWeightButtons: true, flipButtons: false },
-    },
-    categories: {
-      necessary: { enabled: true, readOnly: true },
-      analytics: {},
-      marketing: {},
-    },
-    language: { default: lang, translations: (function () { var o = {}; o[lang] = t; return o; })() },
-    onFirstConsent: avisar,
-    onChange: function (p) {
-      avisar();
-      // Lo que se retiró se borra, y la página se recarga para que no quede ninguna etiqueta corriendo.
-      var retiradas = p.changedCategories.filter(function (c) { return !CookieConsent.acceptedCategory(c); });
-      if (retiradas.length) {
-        retiradas.forEach(borrar);
-        setTimeout(function () { location.reload(); }, 50);
-      }
-    },
-  });
+  // Aplica una elección (la primera o un cambio): avisa y, si se retiró algo que estaba activo en esta
+  // página, borra sus cookies y recarga para que no quede ninguna etiqueta corriendo. En modo opt-out,
+  // CookieConsent llama a onFirstConsent y a onChange por la misma elección: la segunda no hace nada.
+  var ultima = null;
+  function aplicar() {
+    var foto = CATS.map(estado).join();
+    if (foto === ultima) return;
+    ultima = foto;
+    avisar();
+    var retiradas = CATS.filter(function (c) { return concedidas[c] && !CookieConsent.acceptedCategory(c); });
+    if (retiradas.length) {
+      retiradas.forEach(borrar);
+      setTimeout(function () { location.reload(); }, 50);
+    }
+  }
 
-  // Sin consentimiento para una categoría no deben quedar sus cookies: las de antes del aviso, o
-  // restos de una visita en la que se retiró. Las ya concedidas no vuelven a disparar su evento.
-  ["analytics", "marketing"].forEach(function (c) {
-    if (CookieConsent.acceptedCategory(c)) concedidas[c] = true;
-    else borrar(c);
-  });
+  // Europa (EEE, Reino Unido y Suiza): opt-in, nada se activa sin aceptar. Resto del mundo: opt-out,
+  // analítica y marketing activas desde que se entra, con el aviso para rechazarlas. La región la
+  // pidió /consent/defaults (window.__tcRegion) solo si no había elección guardada; sin ella, o si no
+  // se pudo saber, vale Europa.
+  function arrancar(europa) {
+    var t = C.idiomas[lang][europa ? "europa" : "resto"];
+    CookieConsent.run({
+      mode: europa ? "opt-in" : "opt-out",
+      revision: C.revision,
+      cookie: { name: C.cookie, expiresAfterDays: C.dias, sameSite: "Lax", path: "/" },
+      guiOptions: {
+        consentModal: { layout: "box wide", position: "bottom left", equalWeightButtons: true, flipButtons: false },
+        preferencesModal: { layout: "box", equalWeightButtons: true, flipButtons: false },
+      },
+      categories: {
+        necessary: { enabled: true, readOnly: true },
+        analytics: { enabled: !europa },
+        marketing: { enabled: !europa },
+      },
+      language: { default: lang, translations: (function () { var o = {}; o[lang] = t; return o; })() },
+      onFirstConsent: aplicar,
+      onChange: aplicar,
+    });
+
+    // Con una elección guardada, lo aceptado ya salió con la vista de página (sus valores iniciales de
+    // Consent Mode vienen de la cookie): no vuelve a disparar su evento. Lo no aceptado no debe dejar
+    // cookies (las de antes del aviso, o restos de una visita en la que se retiró).
+    var elegido = CookieConsent.validConsent();
+    CATS.forEach(function (c) {
+      if (!CookieConsent.acceptedCategory(c)) borrar(c);
+      else if (elegido) concedidas[c] = true;
+    });
+    ultima = elegido ? CATS.map(estado).join() : null;
+    // Fuera de Europa y sin elección: se activa todo ahora (Consent Mode y los eventos de GTM).
+    if (!elegido && !europa) aplicar();
+  }
+
+  (window.__tcRegion || Promise.resolve(true)).then(arrancar, function () { arrancar(true); });
 })(__TC_CONSENT_CONFIG__);

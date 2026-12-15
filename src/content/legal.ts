@@ -125,8 +125,8 @@ function privacidadEs(l: "es" | "es-es"): DocLegal {
 <p><strong>Plazo:</strong> hasta la baja.</p>
 
 <h3>Cookies y tecnologías similares</h3>
-<p>Solo con consentimiento previo, el sitio usa herramientas de analítica (Google Analytics y Microsoft Clarity) y de marketing (el píxel de Meta y Leadfeeder, de Dealfront). Qué hace cada una, qué datos recoge y cuánto dura está en la <a href="${cookiesHref}">Política de cookies</a>. Leadfeeder deduce la empresa a la que pertenece la dirección IP de la visita y muestra qué páginas vio; no identifica a la persona que navega.</p>
-<p><strong>Base legal:</strong> el consentimiento (art. 6.1.a del RGPD y art. 22.2 de la Ley 34/2002, LSSI), que se puede retirar en cualquier momento desde «${configurar}», al pie de cada página.</p>
+<p>El sitio usa herramientas de analítica (Google Analytics y Microsoft Clarity) y de marketing (el píxel de Meta y Leadfeeder, de Dealfront). En el Espacio Económico Europeo, el Reino Unido y Suiza solo se activan con consentimiento previo; en el resto del mundo se activan al entrar, y el aviso de cookies permite rechazarlas. La región se deduce de la dirección IP de la visita, sin guardarla. Qué hace cada una, qué datos recoge y cuánto dura está en la <a href="${cookiesHref}">Política de cookies</a>. Leadfeeder deduce la empresa a la que pertenece la dirección IP de la visita y muestra qué páginas vio; no identifica a la persona que navega.</p>
+<p><strong>Base legal:</strong> en Europa, el consentimiento (art. 6.1.a del RGPD y art. 22.2 de la Ley 34/2002, LSSI); en el resto del mundo, el interés legítimo de ${E.argentina.nombre} en medir el uso del sitio y dar a conocer sus servicios. En los dos casos se pueden rechazar o retirar en cualquier momento desde «${configurar}», al pie de cada página.</p>
 
 <h3>Registros técnicos y seguridad</h3>
 <p>Los servidores del sitio, del blog y del formulario registran datos técnicos de cada solicitud (dirección IP, fecha y hora, página pedida y navegador) para funcionar y protegerse de abusos. <strong>Base legal:</strong> el interés legítimo en la seguridad del servicio (art. 6.1.f del RGPD). <strong>Plazo:</strong> hasta 30 días, salvo que hagan falta para investigar un incidente.</p>
@@ -187,7 +187,7 @@ function cookiesEs(l: "es" | "es-es"): DocLegal {
 <p>El sitio es de Teamcubation (los datos están en el <a href="${ruta("avisoLegal", l)}">Aviso legal</a>). Algunas herramientas son de terceros: Google, Microsoft, Meta y Dealfront. El tratamiento de los datos personales se explica en la <a href="${ruta("privacidad", l)}">Política de privacidad</a>.</p>
 
 <h2><span class="sec-num">3.</span>Cómo aceptarlas, rechazarlas o cambiar la elección</h2>
-<p>En la primera visita, un aviso permite aceptarlas todas, rechazarlas todas o elegir por tipo. Hasta que se elige, solo funcionan las necesarias: no se carga ninguna herramienta de analítica ni de marketing. La elección se guarda un año y después se vuelve a preguntar; también se vuelve a preguntar si cambian las cookies que usa el sitio.</p>
+<p>En el Espacio Económico Europeo, el Reino Unido y Suiza, un aviso en la primera visita permite aceptarlas todas, rechazarlas todas o elegir por tipo, y hasta que se elige solo funcionan las necesarias: no se carga ninguna herramienta de analítica ni de marketing. En el resto del mundo, las de analítica y marketing se activan al entrar y el mismo aviso permite rechazarlas o elegir por tipo. La región se deduce de la dirección IP de la visita, sin guardarla; si no se puede saber, se aplica la regla de Europa. La elección se guarda un año y después se vuelve a preguntar; también se vuelve a preguntar si cambian las cookies que usa el sitio.</p>
 <p>La elección se puede cambiar en cualquier momento con este botón o desde «${tx.configurar}», al pie de cada página. Al retirar el consentimiento, el sitio borra sus cookies propias de esa categoría; las de terceros se borran desde el navegador.</p>
 ${boton(l)}
 
@@ -196,10 +196,10 @@ ${boton(l)}
 <p>${cat.necessary.texto}</p>
 ${tablaCookies("necessary", l)}
 <h3>${cat.analytics.titulo}</h3>
-<p>${cat.analytics.texto} Solo se activan con consentimiento.</p>
+<p>${cat.analytics.texto} En Europa solo se activan con consentimiento; en el resto del mundo, mientras no se rechacen.</p>
 ${tablaCookies("analytics", l)}
 <h3>${cat.marketing.titulo}</h3>
-<p>${cat.marketing.texto} Solo se activan con consentimiento.</p>
+<p>${cat.marketing.texto} En Europa solo se activan con consentimiento; en el resto del mundo, mientras no se rechacen.</p>
 ${tablaCookies("marketing", l)}
 <p>Las duraciones son las máximas: borrar las cookies del navegador las elimina antes.</p>
 
@@ -295,8 +295,8 @@ const privacidadEn: DocLegal = {
 <p><strong>Retention:</strong> until unsubscribing.</p>
 
 <h3>Cookies and similar technologies</h3>
-<p>Only with prior consent, the site uses analytics tools (Google Analytics and Microsoft Clarity) and marketing tools (the Meta pixel and Dealfront's Leadfeeder). What each one does, what data it collects and how long it lasts is in the <a href="${ruta("cookies", "en")}">Cookie Policy</a>. Leadfeeder infers the company that the visit's IP address belongs to and shows which pages it viewed; it does not identify the person browsing.</p>
-<p><strong>Legal basis:</strong> consent (Art. 6(1)(a) GDPR and Art. 22.2 of Spain's Law 34/2002, LSSI), which can be withdrawn at any time from “${textosAviso.en.configurar}” at the bottom of every page.</p>
+<p>The site uses analytics tools (Google Analytics and Microsoft Clarity) and marketing tools (the Meta pixel and Dealfront's Leadfeeder). In the European Economic Area, the United Kingdom and Switzerland they only turn on with prior consent; everywhere else they turn on when the visit starts, and the cookie notice lets you reject them. The region is inferred from the visit's IP address, which is not stored. What each one does, what data it collects and how long it lasts is in the <a href="${ruta("cookies", "en")}">Cookie Policy</a>. Leadfeeder infers the company that the visit's IP address belongs to and shows which pages it viewed; it does not identify the person browsing.</p>
+<p><strong>Legal basis:</strong> in Europe, consent (Art. 6(1)(a) GDPR and Art. 22.2 of Spain's Law 34/2002, LSSI); everywhere else, ${E.argentina.nombre}'s legitimate interest in measuring how the site is used and promoting its services. In both cases they can be rejected or withdrawn at any time from “${textosAviso.en.configurar}” at the bottom of every page.</p>
 
 <h3>Server logs and security</h3>
 <p>The servers of the website, the blog and the form record technical data for each request (IP address, date and time, page requested and browser) to operate and protect themselves from abuse. <strong>Legal basis:</strong> legitimate interest in the security of the service (Art. 6(1)(f) GDPR). <strong>Retention:</strong> up to 30 days, unless needed to investigate an incident.</p>
@@ -353,7 +353,7 @@ const cookiesEn: DocLegal = {
 <p>The site belongs to Teamcubation (details in the <a href="${ruta("avisoLegal", "en")}">Legal Notice</a>). Some tools belong to third parties: Google, Microsoft, Meta and Dealfront. How personal data is processed is explained in the <a href="${ruta("privacidad", "en")}">Privacy Policy</a>.</p>
 
 <h2><span class="sec-num">3.</span>How to accept, reject or change your choice</h2>
-<p>On your first visit, a notice lets you accept all, reject all or choose by type. Until you choose, only necessary cookies work: no analytics or marketing tool is loaded. Your choice is kept for one year and then asked again; it is also asked again if the cookies the site uses change.</p>
+<p>In the European Economic Area, the United Kingdom and Switzerland, a notice on your first visit lets you accept all, reject all or choose by type, and until you choose only necessary cookies work: no analytics or marketing tool is loaded. Everywhere else, analytics and marketing cookies turn on when the visit starts, and the same notice lets you reject them or choose by type. The region is inferred from the visit's IP address, which is not stored; if it can't be determined, the European rule applies. Your choice is kept for one year and then asked again; it is also asked again if the cookies the site uses change.</p>
 <p>You can change your choice at any time with this button or from “${textosAviso.en.configurar}” at the bottom of every page. When you withdraw consent, the site deletes its own cookies in that category; third-party cookies are deleted from the browser.</p>
 ${boton("en")}
 
@@ -362,10 +362,10 @@ ${boton("en")}
 <p>${textosAviso.en.panel.categorias.necessary.texto}</p>
 ${tablaCookies("necessary", "en")}
 <h3>${textosAviso.en.panel.categorias.analytics.titulo}</h3>
-<p>${textosAviso.en.panel.categorias.analytics.texto} They only turn on with consent.</p>
+<p>${textosAviso.en.panel.categorias.analytics.texto} In Europe they only turn on with consent; elsewhere, unless rejected.</p>
 ${tablaCookies("analytics", "en")}
 <h3>${textosAviso.en.panel.categorias.marketing.titulo}</h3>
-<p>${textosAviso.en.panel.categorias.marketing.texto} They only turn on with consent.</p>
+<p>${textosAviso.en.panel.categorias.marketing.texto} In Europe they only turn on with consent; elsewhere, unless rejected.</p>
 ${tablaCookies("marketing", "en")}
 <p>Durations are maximums: clearing the browser's cookies removes them sooner.</p>
 
@@ -458,8 +458,8 @@ const privacidadPt: DocLegal = {
 <p><strong>Prazo:</strong> até o descadastro.</p>
 
 <h3>Cookies e tecnologias semelhantes</h3>
-<p>Somente com consentimento prévio, o site usa ferramentas de análise (Google Analytics e Microsoft Clarity) e de marketing (o pixel da Meta e o Leadfeeder, da Dealfront). O que cada uma faz, quais dados coleta e quanto tempo dura está na <a href="${ruta("cookies", "pt")}">Política de Cookies</a>. O Leadfeeder deduz a empresa à qual pertence o endereço IP da visita e mostra quais páginas foram vistas; não identifica a pessoa que navega.</p>
-<p><strong>Base legal:</strong> o consentimento (art. 6.1.a do RGPD e art. 22.2 da Lei espanhola 34/2002, LSSI; art. 7, I, da LGPD), que pode ser revogado a qualquer momento em “${textosAviso.pt.configurar}”, no rodapé de cada página.</p>
+<p>O site usa ferramentas de análise (Google Analytics e Microsoft Clarity) e de marketing (o pixel da Meta e o Leadfeeder, da Dealfront). No Espaço Econômico Europeu, no Reino Unido e na Suíça, elas só são ativadas com consentimento prévio; no resto do mundo, são ativadas ao entrar, e o aviso de cookies permite rejeitá-las. A região é deduzida do endereço IP da visita, sem armazená-lo. O que cada uma faz, quais dados coleta e quanto tempo dura está na <a href="${ruta("cookies", "pt")}">Política de Cookies</a>. O Leadfeeder deduz a empresa à qual pertence o endereço IP da visita e mostra quais páginas foram vistas; não identifica a pessoa que navega.</p>
+<p><strong>Base legal:</strong> na Europa, o consentimento (art. 6.1.a do RGPD e art. 22.2 da Lei espanhola 34/2002, LSSI); no resto do mundo, incluindo o Brasil, o legítimo interesse da ${E.argentina.nombre} em medir o uso do site e divulgar seus serviços (art. 7, IX, da LGPD). Nos dois casos, é possível rejeitá-los ou revogar a escolha a qualquer momento em “${textosAviso.pt.configurar}”, no rodapé de cada página.</p>
 
 <h3>Registros técnicos e segurança</h3>
 <p>Os servidores do site, do blog e do formulário registram dados técnicos de cada solicitação (endereço IP, data e hora, página pedida e navegador) para funcionar e se proteger de abusos. <strong>Base legal:</strong> o legítimo interesse na segurança do serviço (art. 6.1.f do RGPD; art. 7, IX, da LGPD). <strong>Prazo:</strong> até 30 dias, salvo se forem necessários para investigar um incidente.</p>
@@ -515,7 +515,7 @@ const cookiesPt: DocLegal = {
 <p>O site é da Teamcubation (os dados estão no <a href="${ruta("avisoLegal", "pt")}">Aviso Legal</a>). Algumas ferramentas são de terceiros: Google, Microsoft, Meta e Dealfront. O tratamento dos dados pessoais é explicado na <a href="${ruta("privacidad", "pt")}">Política de Privacidade</a>.</p>
 
 <h2><span class="sec-num">3.</span>Como aceitar, rejeitar ou mudar a escolha</h2>
-<p>Na primeira visita, um aviso permite aceitar todos, rejeitar todos ou escolher por tipo. Até a escolha, só funcionam os necessários: nenhuma ferramenta de análise ou de marketing é carregada. A escolha fica guardada por um ano e depois é perguntada de novo; também é perguntada de novo se os cookies que o site usa mudarem.</p>
+<p>No Espaço Econômico Europeu, no Reino Unido e na Suíça, um aviso na primeira visita permite aceitar todos, rejeitar todos ou escolher por tipo, e até a escolha só funcionam os necessários: nenhuma ferramenta de análise ou de marketing é carregada. No resto do mundo, os de análise e marketing são ativados ao entrar, e o mesmo aviso permite rejeitá-los ou escolher por tipo. A região é deduzida do endereço IP da visita, sem armazená-lo; se não for possível saber, vale a regra da Europa. A escolha fica guardada por um ano e depois é perguntada de novo; também é perguntada de novo se os cookies que o site usa mudarem.</p>
 <p>A escolha pode ser mudada a qualquer momento com este botão ou em “${textosAviso.pt.configurar}”, no rodapé de cada página. Ao revogar o consentimento, o site apaga seus cookies próprios dessa categoria; os de terceiros são apagados pelo navegador.</p>
 ${boton("pt")}
 
@@ -524,10 +524,10 @@ ${boton("pt")}
 <p>${textosAviso.pt.panel.categorias.necessary.texto}</p>
 ${tablaCookies("necessary", "pt")}
 <h3>${textosAviso.pt.panel.categorias.analytics.titulo}</h3>
-<p>${textosAviso.pt.panel.categorias.analytics.texto} Só são ativados com consentimento.</p>
+<p>${textosAviso.pt.panel.categorias.analytics.texto} Na Europa, só são ativados com consentimento; no resto do mundo, enquanto não forem rejeitados.</p>
 ${tablaCookies("analytics", "pt")}
 <h3>${textosAviso.pt.panel.categorias.marketing.titulo}</h3>
-<p>${textosAviso.pt.panel.categorias.marketing.texto} Só são ativados com consentimento.</p>
+<p>${textosAviso.pt.panel.categorias.marketing.texto} Na Europa, só são ativados com consentimento; no resto do mundo, enquanto não forem rejeitados.</p>
 ${tablaCookies("marketing", "pt")}
 <p>As durações são as máximas: apagar os cookies do navegador os elimina antes.</p>
 

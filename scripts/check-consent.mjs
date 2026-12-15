@@ -1,8 +1,10 @@
 // Revisa el consentimiento de cookies en el sitio publicado y en el blog, con Chrome sin perfil:
-// - antes de elegir y después de rechazar, ninguna herramienta de analítica o marketing se carga
-//   y no queda ninguna cookie fuera de las necesarias;
-// - después de aceptar todo, GTM carga GA4, Clarity, el píxel de Meta y Leadfeeder en el sitio, y
-//   solo GA4 en el blog (decisión de 2026-12-15).
+// - Europa (forzada con ?tc_region=eu): antes de elegir y después de rechazar, ninguna herramienta de
+//   analítica o marketing se carga y no queda ninguna cookie fuera de las necesarias;
+// - en las dos regiones, al aceptar (en Europa) o al entrar (fuera de Europa), GTM carga GA4, Clarity, el
+//   píxel de Meta y Leadfeeder en el sitio, y solo GA4 en el blog (decisiones de 2026-12-15); fuera de
+//   Europa, después de rechazar no se carga nada. El resto del mundo se revisa solo si quien corre la
+//   revisión no está en Europa (los runners de GitHub Actions están en EE. UU.).
 // Así se detecta, por ejemplo, una etiqueta nueva en GTM sin requisito de consentimiento. Los pedidos
 // a esas herramientas se interceptan y se cortan: la revisión no suma visitas ni eventos.
 // Corre en GitHub Actions después de cada deploy de producción, y a mano:
@@ -134,50 +136,91 @@ const cargadas = (pedidos) => Object.keys(HERRAMIENTAS).filter((h) => pedidos.so
 const sobrantes = (cookies) => cookies.map((c) => `${c.name} (${c.domain})`).filter((c) => !COOKIES_NECESARIAS.has(c.split(" ")[0]));
 const avisoVisible = `(() => { const e = document.querySelector("#cc-main .cm"); if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== "hidden"; })()`;
 
+const conParametro = (url, p) => url + (url.includes("?") ? "&" : "?") + p;
+const clic = (tab, rol) => tab.evaluar(`(() => { const b = document.querySelector('#cc-main .cm [data-role="${rol}"]'); if (b) b.click(); return !!b; })()`);
+
+// ¿Quien corre la revisión está fuera de Europa? Entonces también se revisa el resto del mundo.
+let fueraDeEuropa = false;
+{
+  const r = await pestania();
+  try {
+    await r.ir(new URL("/consent/region", base).href);
+    fueraDeEuropa = JSON.parse(await r.evaluar("document.body.innerText")).europa === false;
+  } catch (e) {
+    problemas.push(`/consent/region no responde JSON: ${e.message}`);
+  } finally {
+    await r.cerrar();
+  }
+}
+console.log(fueraDeEuropa ? "Se revisa Europa (?tc_region=eu) y el resto del mundo." : "Quien revisa está en Europa (o no se sabe): se revisa solo Europa.");
+
 for (const [ruta, tipo] of PAGINAS) {
   const url = new URL(ruta, base).href;
+  const urlEuropa = conParametro(url, "tc_region=eu");
+  const esperadas = Object.keys(HERRAMIENTAS).filter((h) => tipo === "sitio" || EN_EL_BLOG.has(h));
+  const comparar = (vistas, cuando) => {
+    const f = [];
+    const faltan = esperadas.filter((h) => !vistas.includes(h));
+    const demas = vistas.filter((h) => !esperadas.includes(h));
+    if (faltan.length) f.push(`${cuando} no se cargó ${faltan.join(", ")}`);
+    if (demas.length) f.push(`${cuando} se cargó ${demas.join(", ")}, que no va en ${tipo === "blog" ? "el blog" : "el sitio"}`);
+    return f;
+  };
   const fallas = [];
 
-  // Sin elegir, y después de rechazar.
+  // Europa, sin elegir y después de rechazar: nada.
   const p = await pestania();
   try {
-    await p.ir(url);
-    if (!(await p.evaluar(avisoVisible))) fallas.push("no se ve el aviso de cookies");
+    await p.ir(urlEuropa);
+    if (!(await p.evaluar(avisoVisible))) fallas.push("Europa: no se ve el aviso de cookies");
     let antes = cargadas(p.pedidos);
-    if (antes.length) fallas.push(`sin elegir se cargó ${antes.join(", ")}`);
+    if (antes.length) fallas.push(`Europa: sin elegir se cargó ${antes.join(", ")}`);
     let extra = sobrantes(await p.cookies());
-    if (extra.length) fallas.push(`sin elegir hay cookies: ${extra.join(", ")}`);
-    const hayBoton = await p.evaluar(`!!document.querySelector('#cc-main .cm [data-role="necessary"]')`);
-    if (hayBoton) {
-      await p.evaluar(`document.querySelector('#cc-main .cm [data-role="necessary"]').click()`);
+    if (extra.length) fallas.push(`Europa: sin elegir hay cookies: ${extra.join(", ")}`);
+    if (await clic(p, "necessary")) {
       await esperar(ESPERA);
       const despues = cargadas(p.pedidos).filter((h) => !antes.includes(h));
-      if (despues.length) fallas.push(`después de rechazar se cargó ${despues.join(", ")}`);
+      if (despues.length) fallas.push(`Europa: después de rechazar se cargó ${despues.join(", ")}`);
       extra = sobrantes(await p.cookies());
-      if (extra.length) fallas.push(`después de rechazar hay cookies: ${extra.join(", ")}`);
+      if (extra.length) fallas.push(`Europa: después de rechazar hay cookies: ${extra.join(", ")}`);
       const eleccion = (await p.cookies()).find((c) => c.name === "tc_consent");
-      if (!eleccion || !decodeURIComponent(eleccion.value).includes('"categories":["necessary"]')) fallas.push("el rechazo no quedó guardado en tc_consent");
+      if (!eleccion || !decodeURIComponent(eleccion.value).includes('"categories":["necessary"]')) fallas.push("Europa: el rechazo no quedó guardado en tc_consent");
     }
   } finally {
     await p.cerrar();
   }
 
-  // Aceptando todo: tienen que cargarse las herramientas de esa parte del sitio, y ninguna otra.
+  // Europa, aceptando todo: las herramientas de esa parte del sitio, y ninguna otra.
   const q = await pestania();
   try {
-    await q.ir(url);
-    if (await q.evaluar(`!!document.querySelector('#cc-main .cm [data-role="all"]')`)) {
-      await q.evaluar(`document.querySelector('#cc-main .cm [data-role="all"]').click()`);
+    await q.ir(urlEuropa);
+    if (await clic(q, "all")) {
       await esperar(ESPERA);
-      const esperadas = Object.keys(HERRAMIENTAS).filter((h) => tipo === "sitio" || EN_EL_BLOG.has(h));
-      const vistas = cargadas(q.pedidos);
-      const faltan = esperadas.filter((h) => !vistas.includes(h));
-      const demas = vistas.filter((h) => !esperadas.includes(h));
-      if (faltan.length) fallas.push(`al aceptar no se cargó ${faltan.join(", ")}`);
-      if (demas.length) fallas.push(`al aceptar se cargó ${demas.join(", ")}, que no va en ${tipo === "blog" ? "el blog" : "el sitio"}`);
+      fallas.push(...comparar(cargadas(q.pedidos), "Europa: al aceptar"));
     }
   } finally {
     await q.cerrar();
+  }
+
+  // Resto del mundo: activo desde que se entra, con el aviso; después de rechazar, nada.
+  if (fueraDeEuropa) {
+    const r = await pestania();
+    try {
+      await r.ir(url);
+      if (!(await r.evaluar(avisoVisible))) fallas.push("fuera de Europa: no se ve el aviso de cookies");
+      fallas.push(...comparar(cargadas(r.pedidos), "fuera de Europa: sin elegir"));
+      if (await clic(r, "necessary")) {
+        await esperar(3000); // el aviso borra lo retirado y recarga la página
+        r.pedidos.length = 0;
+        await r.ir(url);
+        const despues = cargadas(r.pedidos);
+        if (despues.length) fallas.push(`fuera de Europa: después de rechazar se cargó ${despues.join(", ")}`);
+        const eleccion = (await r.cookies()).find((c) => c.name === "tc_consent");
+        if (!eleccion || !decodeURIComponent(eleccion.value).includes('"categories":["necessary"]')) fallas.push("fuera de Europa: el rechazo no quedó guardado en tc_consent");
+      }
+    } finally {
+      await r.cerrar();
+    }
   }
 
   console.log(`${fallas.length ? "✗" : "✓"} ${url}${fallas.length ? `\n    ${fallas.join("\n    ")}` : ""}`);

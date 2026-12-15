@@ -251,9 +251,13 @@ export interface TextosAviso {
   /** Enlace del pie que abre el panel (también lo usa la Política de cookies). */
   configurar: string;
   aviso: { titulo: string; texto: string; aceptar: string; rechazar: string; configurar: string };
+  /** Texto del aviso fuera de Europa, donde analítica y marketing ya están activas (opt-out). */
+  avisoFuera: string;
   panel: {
     titulo: string;
     intro: string;
+    /** Introducción del panel fuera de Europa. */
+    introFuera: string;
     aceptar: string;
     rechazar: string;
     guardar: string;
@@ -278,10 +282,14 @@ export const textosAviso: Record<Locale, TextosAviso> = {
       rechazar: "Rechazar todas",
       configurar: "Configurar",
     },
+    avisoFuera:
+      "Teamcubation y terceros (Google, Microsoft, Meta y Dealfront) usamos cookies para medir el uso del sitio y, con fines de marketing, para mostrarle anuncios e identificar a las empresas que nos visitan. Están activas: puede rechazarlas o elegir por tipo en «Configurar», y cambiar su decisión cuando quiera desde «Configurar cookies», al pie de cada página. Más información en la {politica}.",
     panel: {
       titulo: "Configuración de cookies",
       intro:
         "Elija qué tipos de cookies acepta. Las necesarias están siempre activas; las demás solo se activan si las acepta, y puede cambiar su elección cuando quiera.",
+      introFuera:
+        "Elija qué tipos de cookies acepta. Las necesarias están siempre activas; las demás están activas mientras no las rechace, y puede cambiar su elección cuando quiera.",
       aceptar: "Aceptar todas",
       rechazar: "Rechazar todas",
       guardar: "Guardar selección",
@@ -320,10 +328,14 @@ export const textosAviso: Record<Locale, TextosAviso> = {
       rechazar: "Rechazar todas",
       configurar: "Configurar",
     },
+    avisoFuera:
+      "En Teamcubation, junto con terceros (Google, Microsoft, Meta y Dealfront), usamos cookies para medir el uso del sitio y, con fines de marketing, para mostrarte anuncios e identificar a las empresas que nos visitan. Están activas: puedes rechazarlas o elegir por tipo en «Configurar», y cambiar tu decisión cuando quieras desde «Configurar cookies», al pie de cada página. Más información en la {politica}.",
     panel: {
       titulo: "Configuración de cookies",
       intro:
         "Elige qué tipos de cookies aceptas. Las necesarias están siempre activas; las demás solo se activan si las aceptas, y puedes cambiar tu elección cuando quieras.",
+      introFuera:
+        "Elige qué tipos de cookies aceptas. Las necesarias están siempre activas; las demás están activas mientras no las rechaces, y puedes cambiar tu elección cuando quieras.",
       aceptar: "Aceptar todas",
       rechazar: "Rechazar todas",
       guardar: "Guardar selección",
@@ -362,10 +374,14 @@ export const textosAviso: Record<Locale, TextosAviso> = {
       rechazar: "Reject all",
       configurar: "Settings",
     },
+    avisoFuera:
+      "Teamcubation and third parties (Google, Microsoft, Meta and Dealfront) use cookies to measure how the site is used and, for marketing, to show you ads and identify the companies that visit us. They’re on: you can reject them or choose by type under “Settings”, and change your mind at any time from “Cookie settings” at the bottom of every page. More in our {politica}.",
     panel: {
       titulo: "Cookie settings",
       intro:
         "Choose which types of cookies you accept. Necessary cookies are always on; the others only turn on if you accept them, and you can change your choice at any time.",
+      introFuera:
+        "Choose which types of cookies you accept. Necessary cookies are always on; the others stay on unless you reject them, and you can change your choice at any time.",
       aceptar: "Accept all",
       rechazar: "Reject all",
       guardar: "Save choices",
@@ -404,10 +420,14 @@ export const textosAviso: Record<Locale, TextosAviso> = {
       rechazar: "Rejeitar todos",
       configurar: "Configurar",
     },
+    avisoFuera:
+      "A Teamcubation e terceiros (Google, Microsoft, Meta e Dealfront) usam cookies para medir o uso do site e, para fins de marketing, mostrar anúncios a você e identificar as empresas que nos visitam. Eles estão ativos: você pode rejeitá-los ou escolher por tipo em “Configurar”, e mudar sua decisão quando quiser em “Configurar cookies”, no rodapé de cada página. Mais informações na {politica}.",
     panel: {
       titulo: "Configuração de cookies",
       intro:
         "Escolha quais tipos de cookies você aceita. Os necessários estão sempre ativos; os demais só são ativados se você aceitar, e você pode mudar sua escolha quando quiser.",
+      introFuera:
+        "Escolha quais tipos de cookies você aceita. Os necessários estão sempre ativos; os demais ficam ativos enquanto você não os rejeitar, e você pode mudar sua escolha quando quiser.",
       aceptar: "Aceitar todos",
       rechazar: "Rejeitar todos",
       guardar: "Salvar escolha",

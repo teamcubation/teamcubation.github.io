@@ -77,10 +77,11 @@ jobs:
           node-version-file: .nvmrc
       - run: node scripts/check-sitemaps.mjs
 
-  # Production: checks the cookie notice on the live site and blog (scripts/check-consent.mjs): no
-  # analytics or marketing tool loads before a choice or after rejecting, and the expected ones load
-  # after accepting. It catches, for example, a tag added in GTM without a consent requirement. The
-  # requests to those tools are blocked, so the check adds no visits.
+  # Production: checks the cookie notice on the live site and blog (scripts/check-consent.mjs). In
+  # Europe (forced with ?tc_region=eu) no analytics or marketing tool loads before a choice or after
+  # rejecting, and the expected ones load after accepting; elsewhere (the runner is in the US) they load
+  # from the start and stop after rejecting. It catches, for example, a tag added in GTM without a
+  # consent requirement. The requests to those tools are blocked, so the check adds no visits.
   check-consent:
     needs: deploy
     if: github.repository == 'teamcubation/teamcubation.github.io'
