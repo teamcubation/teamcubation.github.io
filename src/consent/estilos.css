@@ -102,7 +102,12 @@
 #cc-main .pm__table-th { font-weight: 600; font-size: 13px; }
 #cc-main .pm__table-td:first-child { font-weight: 500; overflow-wrap: anywhere; }
 
-#cc-main :focus-visible {
+/* Foco de teclado en lo que se puede accionar. Al abrirse, CookieConsent lleva el foco al aviso o al
+   panel (para los lectores de pantalla): la caja no lleva contorno. */
+#cc-main :is(button, a):focus-visible,
+#cc-main .section__toggle:focus-visible ~ .toggle__icon {
   outline: 2px solid #171414;
   outline-offset: 2px;
 }
+#cc-main .cm:focus,
+#cc-main .pm:focus { outline: none; }
