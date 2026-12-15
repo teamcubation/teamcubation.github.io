@@ -47,14 +47,17 @@ const perfil = mkdtempSync(join(tmpdir(), "check-consent-"));
 // En GitHub Actions (Ubuntu) el sandbox de Chrome no arranca sin user namespaces: ahí va sin sandbox.
 const banderas = ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${perfil}`, "--no-first-run", "--no-default-browser-check"];
 if (process.env.CI) banderas.push("--no-sandbox");
-const chrome = spawn(CHROME, [...banderas, "about:blank"], { stdio: "ignore" });
+const chrome = spawn(CHROME, [...banderas, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+let salidaChrome = "";
+chrome.stderr.on("data", (d) => (salidaChrome += d));
+// En un runner recién creado, Chrome puede tardar varios segundos en arrancar.
 let puerto;
-for (let i = 0; i < 100 && !puerto; i++) {
+for (let i = 0; i < 300 && !puerto; i++) {
   await esperar(100);
   const f = join(perfil, "DevToolsActivePort");
   if (existsSync(f)) puerto = readFileSync(f, "utf8").split("\n")[0];
 }
-if (!puerto) throw new Error(`No arrancó Chrome (${CHROME})`);
+if (!puerto) throw new Error(`No arrancó Chrome (${CHROME}) en 30 s:\n${salidaChrome.slice(-2000)}`);
 const { webSocketDebuggerUrl } = await (await fetch(`http://127.0.0.1:${puerto}/json/version`)).json();
 const ws = new WebSocket(webSocketDebuggerUrl);
 await new Promise((ok, mal) => { ws.onopen = ok; ws.onerror = mal; });
